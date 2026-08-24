@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #0f1420;
+  --color-ink-raised: #161d2e;
+  --color-ink-line: #262f45;
+  --color-parchment: #f7f4ec;
+  --color-parchment-dim: #e8e2d2;
+  --color-seal: #c9a15c;
+  --color-seal-bright: #dab876;
+  --color-slate: #8b93a8;
+  --color-slate-dim: #5c6479;
+  --color-signal: #7fb69a;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-raised: var(--color-ink-raised);
+  --color-ink-line: var(--color-ink-line);
+  --color-parchment: var(--color-parchment);
+  --color-parchment-dim: var(--color-parchment-dim);
+  --color-seal: var(--color-seal);
+  --color-seal-bright: var(--color-seal-bright);
+  --color-slate: var(--color-slate);
+  --color-slate-dim: var(--color-slate-dim);
+  --color-signal: var(--color-signal);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-parchment);
+}
+
+::selection {
+  background: var(--color-seal);
+  color: var(--color-ink);
+}
+
+/* Subtle grain/texture on the ink background — evokes paper/print rather than glossy SaaS gradients */
+.ink-texture {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(201, 161, 92, 0.05), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(127, 182, 154, 0.04), transparent 45%);
+}
+
+@keyframes compress-line {
+  0% {
+    width: 100%;
+    opacity: 0.9;
+  }
+  100% {
+    width: var(--target-width, 40%);
+    opacity: 1;
+  }
+}
+
+.compress-anim {
+  animation: compress-line 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compress-anim {
+    animation: none;
+    width: var(--target-width, 40%);
+  }
+}
